@@ -56,6 +56,7 @@
     overflow: hidden; position: relative;
     box-shadow: inset 0 0 0 1.4mm var(--paper), 0 0 0 .5mm var(--brick);
   }
+  .arch img { object-position: 50% 50%; }
   .arch svg, .arch img { width: 100%; height: 100%; display: block; object-fit: cover; }
 
   .cover-text {
@@ -132,6 +133,7 @@
   }
   .field .label { font-weight: 700; font-size: 8.5pt; letter-spacing: .22em; text-transform: uppercase; color: var(--brick); }
   .field .hand { font-size: 21pt; line-height: 1.15; display: block; min-height: 9mm; border-bottom: .35mm dashed rgba(44,58,47,.35); }
+  .credits { position: absolute; left: 14mm; right: 14mm; bottom: 4mm; font-size: 6pt; color: rgba(44,58,47,.55); letter-spacing: .02em; }
   .greeting {
     font-family: "Fraunces"; font-style: italic; font-variation-settings: "SOFT" 100;
     font-size: 11.5pt; line-height: 1.4; color: var(--ink);
@@ -152,7 +154,12 @@
     von:        "",              // z. B. "Julia & Tom"
     zeitraum:   "",              // z. B. "Frühjahr 2027"
     schloss:    "Schloss Nordkirchen",
-    fotos: { muensterland: "", schloss: "", hotel: "" }
+    fotos: {
+      titel:        "titel-nordkirchen.jpg",
+      muensterland: "muensterland-hofschild.jpg",
+      schloss:      "schloss-nordkirchen.jpg",
+      hotel:        "hotel-steverburg.jpg"
+    }
   };
 </script>
 
@@ -188,7 +195,7 @@
 <!-- =================== SEITE 1 · Titel =================== -->
 <section class="page cover">
   <div class="cover-art">
-    <div class="arch" data-foto="schloss">
+    <div class="arch" data-foto="titel">
       <!-- Schloss Nordkirchen (Illustration) -->
       <svg viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration eines barocken Wasserschlosses">
         <g>
@@ -476,6 +483,7 @@
     <div class="field"><div class="label">Von</div><span class="hand" data-field="von"></span></div>
     <div class="field"><div class="label">Wann</div><span class="hand" data-field="zeitraum"></span></div>
   </div>
+  <p class="credits">Fotos: Dietmar Rabich, Wikimedia Commons, Lizenz CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0) · Titel &amp; Schloss: Schloss Nordkirchen · Münsterland: Hofzufahrt Mühlenweg, Dülmen · Hotel: Hotel Steverburg, Nottuln (Beispielbild)</p>
 </section>
 
 <script>
@@ -490,7 +498,7 @@
       var img = new Image();
       img.alt = box.dataset.foto;
       img.src = "fotos/" + file;
-      img.onload = function () { box.innerHTML = ""; box.appendChild(img); };
+      img.onload = function () { box.querySelector("svg").style.display = "none"; box.appendChild(img); };
     });
   })();
 </script>
