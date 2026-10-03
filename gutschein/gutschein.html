@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gutschein 85. Geburtstag</title>
+<style>
+  @font-face { font-family: "Fraunces"; src: url(fonts/fraunces-latin-full-normal.woff2) format("woff2"); font-weight: 100 900; font-style: normal; }
+  @font-face { font-family: "Fraunces"; src: url(fonts/fraunces-latin-full-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; }
+  @font-face { font-family: "Caveat"; src: url(fonts/caveat-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Caveat"; src: url(fonts/caveat-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Figtree"; src: url(fonts/figtree-latin-wght-normal.woff2) format("woff2"); font-weight: 300 900; }
+
+  :root {
+    --paper: #f7efe1;
+    --paper-deep: #efe2cc;
+    --ink: #2c3a2f;
+    --ink-soft: #5b6657;
+    --brick: #b4513a;
+    --brick-dark: #8e3b2a;
+    --sage: #8a9a6b;
+    --moss: #4f6640;
+    --honey: #e0a948;
+    --sky: #bcd3d8;
+    --rose: #e6b9a6;
+  }
+
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #d9d0c1; }
+  body {
+    font-family: "Figtree", system-ui, sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+
+  .page {
+    width: 297mm; height: 210mm;
+    margin: 10mm auto;
+    position: relative; overflow: hidden;
+    background: var(--paper);
+    box-shadow: 0 6px 30px rgba(60, 40, 20, .18);
+    page-break-after: always; break-after: page;
+  }
+  @media print { html { background: none; } .page { margin: 0; box-shadow: none; } }
+
+  /* Papierstruktur */
+  .page::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(papier.png); background-size: 30mm; z-index: 5; }
+
+  /* ---------- Seite 1 ---------- */
+  .cover { display: grid; grid-template-columns: 158mm 1fr; }
+  .cover-art { position: relative; padding: 14mm 0 14mm 14mm; }
+  .arch {
+    width: 100%; height: 100%;
+    border-radius: 72mm 72mm 6mm 6mm;
+    overflow: hidden; position: relative;
+    box-shadow: inset 0 0 0 1.4mm var(--paper), 0 0 0 .5mm var(--brick);
+  }
+  .arch svg, .arch img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+  .cover-text {
+    padding: 20mm 16mm 16mm 14mm;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .eyebrow {
+    font-family: "Figtree"; font-weight: 700; font-size: 10pt;
+    letter-spacing: .32em; text-transform: uppercase; color: var(--brick);
+  }
+  .big85 {
+    font-family: "Fraunces"; font-weight: 800;
+    font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+    font-size: 150pt; line-height: .82; letter-spacing: -.04em;
+    color: var(--brick); margin-top: 6mm;
+  }
+  .big85 sup {
+    font-size: .26em; vertical-align: top; position: relative; top: .35em;
+    font-style: italic; font-weight: 500; letter-spacing: 0; margin-left: .05em; color: var(--brick-dark);
+  }
+  .cover-title {
+    font-family: "Fraunces"; font-weight: 500; font-style: italic;
+    font-variation-settings: "SOFT" 100, "opsz" 72;
+    font-size: 27pt; line-height: 1.08; margin-top: 7mm; color: var(--ink);
+  }
+  .cover-title b { font-style: normal; font-weight: 700; color: var(--moss); }
+  .cover-sub { font-size: 11.5pt; line-height: 1.5; color: var(--ink-soft); margin-top: 5mm; max-width: 105mm; }
+
+  .for-line { margin-top: auto; }
+  .for-line .label { font-family: "Figtree"; font-weight: 700; font-size: 9pt; letter-spacing: .25em; text-transform: uppercase; color: var(--ink-soft); }
+  .hand { font-family: "Caveat"; font-weight: 700; color: var(--brick-dark); }
+  .for-line .hand { font-size: 30pt; line-height: 1.1; display: block; min-height: 12mm; border-bottom: .35mm dashed rgba(44,58,47,.35); }
+
+  .cover-wish { font-size: 26pt; transform: rotate(-4deg); transform-origin: left; margin-top: 9mm; color: var(--moss); }
+  .stamp {
+    position: absolute; right: 13mm; top: 14mm; width: 30mm; height: 30mm;
+    transform: rotate(9deg);
+  }
+
+  /* ---------- Seite 2 ---------- */
+  .inside { padding: 14mm 14mm 12mm; display: flex; flex-direction: column; }
+  .inside-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .inside-head h2 {
+    font-family: "Fraunces"; font-weight: 700; font-variation-settings: "SOFT" 100, "opsz" 96;
+    font-size: 30pt; letter-spacing: -.01em;
+  }
+  .inside-head h2 em { font-weight: 400; color: var(--brick); }
+  .inside-head .hand { font-size: 22pt; transform: rotate(-3deg); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm; margin-top: 6mm; }
+  .card { position: relative; }
+  .photo {
+    background: #fffaf1; padding: 2.6mm 2.6mm 0; border-radius: 1mm;
+    box-shadow: 0 1.2mm 3mm rgba(60, 40, 20, .16);
+  }
+  .card:nth-child(1) .photo { transform: rotate(-1.6deg); }
+  .card:nth-child(2) .photo { transform: rotate(1deg) translateY(-1.5mm); }
+  .card:nth-child(3) .photo { transform: rotate(-.8deg); }
+  .photo .img { height: 74mm; overflow: hidden; border-radius: .6mm; }
+  .photo .img svg, .photo .img img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .photo .caption { font-family: "Caveat"; font-weight: 700; font-size: 17pt; text-align: center; padding: 1.4mm 0 2mm; color: var(--ink); }
+  .tape {
+    position: absolute; top: -3mm; left: 50%; width: 22mm; height: 7mm; margin-left: -11mm;
+    background: rgba(224, 169, 72, .55); transform: rotate(-4deg); z-index: 2;
+  }
+  .card:nth-child(2) .tape { background: rgba(138, 154, 107, .55); transform: rotate(5deg); top: -4.5mm; }
+  .card:nth-child(3) .tape { background: rgba(230, 185, 166, .7); transform: rotate(-2deg); }
+  .card p { font-size: 10.5pt; line-height: 1.45; color: var(--ink-soft); margin-top: 4.5mm; padding: 0 1mm; }
+  .card p strong { color: var(--ink); font-weight: 700; }
+
+  .details {
+    margin-top: auto; display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; gap: 7mm;
+    border-top: .4mm solid var(--brick); padding-top: 5mm;
+  }
+  .field .label { font-weight: 700; font-size: 8.5pt; letter-spacing: .22em; text-transform: uppercase; color: var(--brick); }
+  .field .hand { font-size: 21pt; line-height: 1.15; display: block; min-height: 9mm; border-bottom: .35mm dashed rgba(44,58,47,.35); }
+  .greeting {
+    font-family: "Fraunces"; font-style: italic; font-variation-settings: "SOFT" 100;
+    font-size: 11.5pt; line-height: 1.4; color: var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<!--
+  ===================== HIER ANPASSEN =====================
+  Leer lassen ("") = gestrichelte Linie zum Ausfüllen mit Stift.
+  Eigene Fotos: Datei in den Ordner "fotos/" legen und den Dateinamen
+  eintragen (z. B. "schloss.jpg"). Leer = Illustration wird benutzt.
+-->
+<script>
+  window.GUTSCHEIN = {
+    fuer:       "",              // z. B. "Oma Hilde"
+    von:        "",              // z. B. "Julia & Tom"
+    zeitraum:   "",              // z. B. "Frühjahr 2027"
+    schloss:    "Schloss Nordkirchen",
+    fotos: { muensterland: "", schloss: "", hotel: "" }
+  };
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="soft" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .18 0" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/>
+      <feBlend in="SourceGraphic" in2="gi" mode="multiply"/>
+    </filter>
+    <linearGradient id="skyWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3c99a"/>
+      <stop offset=".55" stop-color="#f6dcb8"/>
+      <stop offset="1" stop-color="#f7e9d2"/>
+    </linearGradient>
+    <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9c8d1"/>
+      <stop offset="1" stop-color="#eef0e2"/>
+    </linearGradient>
+    <linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d6f86"/>
+      <stop offset=".6" stop-color="#d79b84"/>
+      <stop offset="1" stop-color="#f1c79a"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fb0b5"/>
+      <stop offset="1" stop-color="#5f858c"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- =================== SEITE 1 · Titel =================== -->
+<section class="page cover">
+  <div class="cover-art">
+    <div class="arch" data-foto="schloss">
+      <!-- Schloss Nordkirchen (Illustration) -->
+      <svg viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration eines barocken Wasserschlosses">
+        <g>
+        <rect width="600" height="720" fill="url(#skyWarm)"/>
+        <circle cx="440" cy="170" r="58" fill="#f7b866" opacity=".9"/>
+        <circle cx="440" cy="170" r="92" fill="#f7b866" opacity=".18"/>
+        <!-- Wolken -->
+        <g fill="#fff6e8" opacity=".85">
+          <ellipse cx="140" cy="140" rx="70" ry="16"/><ellipse cx="175" cy="128" rx="40" ry="16"/>
+          <ellipse cx="500" cy="250" rx="60" ry="12"/><ellipse cx="470" cy="242" rx="30" ry="11"/>
+        </g>
+        <!-- Bäume hinten -->
+        <g fill="#7f8f5f">
+          <ellipse cx="40" cy="390" rx="70" ry="80"/><ellipse cx="110" cy="370" rx="55" ry="75"/>
+          <ellipse cx="500" cy="372" rx="60" ry="78"/><ellipse cx="570" cy="392" rx="70" ry="80"/>
+        </g>
+        <g fill="#6a7d4d">
+          <ellipse cx="0" cy="420" rx="60" ry="70"/><ellipse cx="610" cy="420" rx="60" ry="70"/>
+        </g>
+
+        <!-- Schloss -->
+        <g id="schloss">
+          <!-- Seitenflügel -->
+          <rect x="95" y="352" width="90" height="98" fill="#b8553c"/>
+          <rect x="415" y="352" width="90" height="98" fill="#b8553c"/>
+          <path d="M88 354 L140 318 L192 354 Z" fill="#4c5a5e"/>
+          <path d="M408 354 L460 318 L512 354 Z" fill="#4c5a5e"/>
+          <!-- Hauptbau -->
+          <rect x="170" y="318" width="260" height="132" fill="#c25d42"/>
+          <path d="M160 322 L196 262 L404 262 L440 322 Z" fill="#46545a"/>
+          <rect x="196" y="256" width="208" height="8" fill="#3c494e"/>
+          <!-- Mittelrisalit -->
+          <rect x="262" y="300" width="76" height="150" fill="#e8d8b8"/>
+          <path d="M252 304 L300 262 L348 304 Z" fill="#efe1c4"/>
+          <path d="M266 300 L300 272 L334 300 Z" fill="#d9c49d"/>
+          <circle cx="300" cy="290" r="7" fill="#c9a86a"/>
+          <!-- Dachreiter -->
+          <rect x="292" y="232" width="16" height="30" fill="#e8d8b8"/>
+          <path d="M288 234 Q300 206 312 234 Z" fill="#3c494e"/>
+          <line x1="300" y1="206" x2="300" y2="192" stroke="#3c494e" stroke-width="2"/>
+          <circle cx="300" cy="190" r="3" fill="#c9a86a"/>
+          <!-- Schornsteine -->
+          <rect x="222" y="246" width="9" height="18" fill="#9d4632"/><rect x="369" y="246" width="9" height="18" fill="#9d4632"/>
+          <!-- Lisenen / Sandstein -->
+          <g fill="#e8d8b8">
+            <rect x="170" y="318" width="8" height="132"/><rect x="422" y="318" width="8" height="132"/>
+            <rect x="95" y="352" width="6" height="98"/><rect x="179" y="352" width="6" height="98"/>
+            <rect x="415" y="352" width="6" height="98"/><rect x="499" y="352" width="6" height="98"/>
+            <rect x="170" y="382" width="260" height="5"/>
+            <rect x="95" y="398" width="90" height="4"/><rect x="415" y="398" width="90" height="4"/>
+          </g>
+          <!-- Fenster -->
+          <g fill="#5c6f73" stroke="#efe1c4" stroke-width="2.5">
+            <rect x="190" y="336" width="14" height="32" rx="7"/><rect x="216" y="336" width="14" height="32" rx="7"/><rect x="242" y="336" width="14" height="32" rx="7"/>
+            <rect x="344" y="336" width="14" height="32" rx="7"/><rect x="370" y="336" width="14" height="32" rx="7"/><rect x="396" y="336" width="14" height="32" rx="7"/>
+            <rect x="190" y="398" width="14" height="34"/><rect x="216" y="398" width="14" height="34"/><rect x="242" y="398" width="14" height="34"/>
+            <rect x="344" y="398" width="14" height="34"/><rect x="370" y="398" width="14" height="34"/><rect x="396" y="398" width="14" height="34"/>
+            <rect x="112" y="366" width="12" height="26"/><rect x="134" y="366" width="12" height="26"/><rect x="156" y="366" width="12" height="26"/>
+            <rect x="432" y="366" width="12" height="26"/><rect x="454" y="366" width="12" height="26"/><rect x="476" y="366" width="12" height="26"/>
+            <rect x="112" y="410" width="12" height="26"/><rect x="134" y="410" width="12" height="26"/><rect x="156" y="410" width="12" height="26"/>
+            <rect x="432" y="410" width="12" height="26"/><rect x="454" y="410" width="12" height="26"/><rect x="476" y="410" width="12" height="26"/>
+            <rect x="280" y="318" width="14" height="30" rx="7"/><rect x="306" y="318" width="14" height="30" rx="7"/>
+          </g>
+          <!-- Warm beleuchtete Fenster -->
+          <g fill="#f4c46a">
+            <rect x="217.5" y="337.5" width="11" height="29" rx="5.5"/><rect x="371.5" y="399.5" width="11" height="31"/>
+            <rect x="135.5" y="367.5" width="9" height="23"/><rect x="455.5" y="411.5" width="9" height="23"/>
+          </g>
+          <!-- Portal -->
+          <path d="M286 450 V404 Q300 388 314 404 V450 Z" fill="#4a3a30" stroke="#d9c49d" stroke-width="3"/>
+          <!-- Sockel -->
+          <rect x="88" y="450" width="424" height="10" fill="#d9c49d"/>
+        </g>
+
+        <!-- Gräfte mit Spiegelung -->
+        <rect x="0" y="460" width="600" height="260" fill="url(#water)"/>
+        <g opacity=".33" transform="translate(0 920) scale(1 -1)">
+          <use href="#schloss"/>
+        </g>
+        <g stroke="#e9f0e8" stroke-width="2" stroke-linecap="round" opacity=".55">
+          <line x1="120" y1="482" x2="190" y2="482"/><line x1="330" y1="496" x2="430" y2="496"/>
+          <line x1="70" y1="520" x2="120" y2="520"/><line x1="230" y1="540" x2="330" y2="540"/>
+          <line x1="420" y1="560" x2="510" y2="560"/><line x1="150" y1="590" x2="240" y2="590"/>
+        </g>
+        <!-- Ufer vorne -->
+        <path d="M0 640 Q150 610 300 628 T600 618 V720 H0 Z" fill="#7d8f58"/>
+        <path d="M0 668 Q160 648 320 662 T600 652 V720 H0 Z" fill="#62774a"/>
+        <!-- Seerosen -->
+        <g fill="#7c9a63"><ellipse cx="90" cy="610" rx="16" ry="5"/><ellipse cx="480" cy="604" rx="18" ry="5"/><ellipse cx="520" cy="590" rx="12" ry="4"/></g>
+        <g fill="#f0b8a4"><circle cx="92" cy="607" r="4"/><circle cx="482" cy="601" r="4"/></g>
+        <!-- Schilf -->
+        <g stroke="#4f6640" stroke-width="3" stroke-linecap="round" fill="none">
+          <path d="M40 690 Q44 640 36 610"/><path d="M52 690 Q54 650 60 622"/><path d="M28 690 Q26 660 18 636"/>
+          <path d="M560 690 Q556 640 566 612"/><path d="M574 690 Q578 652 586 628"/>
+        </g>
+        <g fill="#7a5a3a"><rect x="33" y="606" width="6" height="18" rx="3"/><rect x="561" y="608" width="6" height="18" rx="3"/></g>
+        <!-- Zwei Schwäne -->
+        <g fill="#fffaf0">
+          <path d="M210 598 q30 -8 48 4 q-22 12 -48 -4 z"/><path d="M252 600 q6 -26 -4 -30 q-6 0 -4 6" stroke="#fffaf0" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M300 606 q-30 -8 -48 4 q22 12 48 -4 z" transform="translate(70 -6)"/>
+        </g>
+        <g fill="#e08a3a"><path d="M240 572 l-7 3 l7 1 z"/></g>
+        <path d="M310 594 q-6 -24 4 -28 q6 0 4 6" stroke="#fffaf0" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M322 572 l7 3 l-7 1 z" fill="#e08a3a"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="cover-text">
+    <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><path id="ring" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs>
+      <circle cx="50" cy="50" r="47" fill="none" stroke="#b4513a" stroke-width="2"/>
+      <circle cx="50" cy="50" r="27" fill="#b4513a"/>
+      <text font-family="Figtree" font-weight="700" font-size="10.5" letter-spacing="3.1" fill="#b4513a">
+        <textPath href="#ring">MÜNSTERLAND · 85 JAHRE · </textPath>
+      </text>
+      <path d="M50 62 C36 52 38 40 46 40 C49 40 50 43 50 44 C50 43 51 40 54 40 C62 40 64 52 50 62 Z" fill="#f7efe1"/>
+    </svg>
+
+    <div class="eyebrow">Gutschein</div>
+    <div class="big85">85</div>
+    <h1 class="cover-title">Ein Wochenende im <b>Münsterland</b> – mit Schloss, Hotel &amp; ganz viel Zeit</h1>
+    <p class="cover-sub">Zum 85. Geburtstag schenken wir Dir Tage voller Ruhe zwischen Wasserschlössern, weiten Feldern und gemütlichen Abenden.</p>
+
+    <p class="hand cover-wish">Von Herzen alles Gute!</p>
+
+    <div class="for-line">
+      <div class="label">Für</div>
+      <span class="hand" data-field="fuer"></span>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SEITE 2 · Innen =================== -->
+<section class="page inside">
+  <div class="inside-head">
+    <h2>Was Dich <em>erwartet</em></h2>
+    <span class="hand">… und wir freuen uns mit!</span>
+  </div>
+
+  <div class="cards">
+    <!-- Münsterland -->
+    <article class="card">
+      <div class="tape"></div>
+      <div class="photo">
+        <div class="img" data-foto="muensterland">
+          <svg viewBox="0 0 400 290" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration der Münsterländer Parklandschaft mit Windmühle und Hof">
+            <g>
+            <rect width="400" height="290" fill="url(#skyDay)"/>
+            <g fill="#fff" opacity=".85"><ellipse cx="90" cy="60" rx="46" ry="11"/><ellipse cx="112" cy="52" rx="26" ry="11"/><ellipse cx="300" cy="40" rx="36" ry="8"/></g>
+            <!-- Horizont-Bäume -->
+            <g fill="#8a9a6b"><ellipse cx="20" cy="150" rx="30" ry="22"/><ellipse cx="60" cy="146" rx="24" ry="20"/><ellipse cx="360" cy="150" rx="34" ry="20"/><ellipse cx="398" cy="146" rx="22" ry="20"/></g>
+            <!-- Windmühle -->
+            <path d="M262 160 L270 98 L290 98 L298 160 Z" fill="#c25d42"/>
+            <path d="M266 100 Q280 80 294 100 Z" fill="#46545a"/>
+            <rect x="275" y="138" width="10" height="22" fill="#4a3a30"/>
+            <g transform="translate(280 102)" stroke="#f6eddc" stroke-width="3.5" stroke-linecap="round">
+              <g transform="rotate(20)"><line x1="0" y1="0" x2="0" y2="-52"/><line x1="0" y1="0" x2="0" y2="52"/><line x1="0" y1="0" x2="-52" y2="0"/><line x1="0" y1="0" x2="52" y2="0"/></g>
+            </g>
+            <g transform="translate(280 102) rotate(20)" fill="#f6eddc" opacity=".55">
+              <rect x="2" y="-50" width="9" height="40"/><rect x="-11" y="10" width="9" height="40"/><rect x="-50" y="-11" width="40" height="9"/><rect x="10" y="2" width="40" height="9"/>
+            </g>
+            <circle cx="280" cy="102" r="4" fill="#46545a"/>
+            <!-- Hof mit Fachwerk -->
+            <path d="M80 168 V138 L120 112 L160 138 V168 Z" fill="#b8553c"/>
+            <path d="M74 140 L120 106 L166 140 Z" fill="#5b4a3c"/>
+            <g stroke="#2f2a26" stroke-width="2.4" fill="none">
+              <path d="M88 138 V168 M104 126 V168 M136 126 V168 M152 138 V168 M80 152 H160"/>
+            </g>
+            <path d="M112 168 V146 Q120 138 128 146 V168 Z" fill="#4f6640"/>
+            <!-- Felder -->
+            <path d="M0 160 Q200 150 400 162 V290 H0 Z" fill="#a9b679"/>
+            <path d="M0 178 Q120 168 230 176 L210 290 H0 Z" fill="#d9c27a"/>
+            <g stroke="#ead28c" stroke-width="2" fill="none"><path d="M10 200 Q110 190 220 196"/><path d="M8 226 Q100 216 214 222"/><path d="M6 254 Q96 244 212 250"/></g>
+            <path d="M230 176 Q320 170 400 178 V290 H210 Z" fill="#8fa268"/>
+            <!-- Wallhecke -->
+            <g fill="#4f6640"><ellipse cx="220" cy="172" rx="12" ry="10"/><ellipse cx="236" cy="168" rx="11" ry="10"/><ellipse cx="252" cy="172" rx="12" ry="10"/><ellipse cx="206" cy="176" rx="10" ry="9"/></g>
+            <!-- Pättken -->
+            <path d="M235 290 Q260 230 300 200 Q318 186 330 180" stroke="#efe2c4" stroke-width="16" fill="none" stroke-linecap="round"/>
+            <!-- Fahrrad -->
+            <g transform="translate(270 222)" stroke="#2c3a2f" stroke-width="2.4" fill="none" stroke-linecap="round">
+              <circle cx="0" cy="18" r="11"/><circle cx="34" cy="18" r="11"/>
+              <path d="M0 18 L13 0 L30 0 L34 18 M13 0 L17 18 L30 0 M11 -4 H17 M30 0 L28 -6 H34"/>
+            </g>
+            <path d="M280 214 h10 l-2 -4 h-6 z" fill="#e0a948"/>
+            <!-- Kopfweide -->
+            <g transform="translate(360 196)">
+              <rect x="-4" y="0" width="8" height="40" fill="#6b5442"/>
+              <ellipse cx="0" cy="-4" rx="20" ry="16" fill="#9aa97a"/>
+            </g>
+            <!-- Mohn -->
+            <g fill="#c85a3e"><circle cx="40" cy="276" r="4"/><circle cx="64" cy="268" r="3.5"/><circle cx="150" cy="280" r="4"/><circle cx="182" cy="270" r="3"/></g>
+            </g>
+          </svg>
+        </div>
+        <div class="caption">Das Münsterland</div>
+      </div>
+      <p><strong>Weites Land, Pättkes &amp; Wallhecken.</strong> Gemütliche Spaziergänge oder eine Kutschfahrt durch die Parklandschaft – ganz im eigenen Tempo.</p>
+    </article>
+
+    <!-- Schloss -->
+    <article class="card">
+      <div class="tape"></div>
+      <div class="photo">
+        <div class="img" data-foto="schloss">
+          <svg viewBox="40 170 520 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration des Wasserschlosses">
+            <rect width="600" height="720" fill="url(#skyDay)"/>
+            <g fill="#fff" opacity=".85"><ellipse cx="150" cy="215" rx="50" ry="11"/><ellipse cx="175" cy="206" rx="28" ry="11"/><ellipse cx="470" cy="230" rx="40" ry="9"/></g>
+            <g fill="#8a9a6b"><ellipse cx="40" cy="390" rx="70" ry="80"/><ellipse cx="560" cy="390" rx="70" ry="80"/></g>
+            <use href="#schloss"/>
+            <rect x="0" y="460" width="600" height="260" fill="url(#water)"/>
+            <g opacity=".3" transform="translate(0 920) scale(1 -1)"><use href="#schloss"/></g>
+            <g stroke="#e9f0e8" stroke-width="3" stroke-linecap="round" opacity=".6">
+              <line x1="120" y1="490" x2="210" y2="490"/><line x1="360" y1="505" x2="470" y2="505"/><line x1="200" y1="530" x2="300" y2="530"/>
+            </g>
+            <path d="M0 550 Q300 530 600 550 V720 H0 Z" fill="#7d8f58"/>
+          </svg>
+        </div>
+        <div class="caption" data-field="schloss"></div>
+      </div>
+      <p><strong>Das „Westfälische Versailles“.</strong> Ein barockes Wasserschloss mit Gräften, Skulpturen und einem herrlichen Park – perfekt für einen Spaziergang und ein Stück Kuchen.</p>
+    </article>
+
+    <!-- Hotel -->
+    <article class="card">
+      <div class="tape"></div>
+      <div class="photo">
+        <div class="img" data-foto="hotel">
+          <svg viewBox="0 0 400 290" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration eines gemütlichen Landhotels am Abend">
+            <g>
+            <rect width="400" height="290" fill="url(#skyDusk)"/>
+            <g fill="#fff4dc"><circle cx="60" cy="40" r="1.6"/><circle cx="120" cy="24" r="1.2"/><circle cx="330" cy="30" r="1.6"/><circle cx="370" cy="62" r="1.1"/><circle cx="250" cy="18" r="1.2"/></g>
+            <path d="M316 50 a18 18 0 1 0 14 30 a14 14 0 1 1 -14 -30 z" fill="#fbe6b8"/>
+            <!-- Bäume -->
+            <g fill="#4a5c3e"><ellipse cx="30" cy="170" rx="42" ry="70"/><ellipse cx="375" cy="160" rx="40" ry="80"/></g>
+            <!-- Hotel -->
+            <rect x="70" y="128" width="260" height="122" fill="#b8553c"/>
+            <path d="M56 132 L110 72 L290 72 L344 132 Z" fill="#3f4a4e"/>
+            <!-- Gauben -->
+            <g fill="#e9dcc2"><path d="M140 104 h30 v-14 l-15 -12 l-15 12 z"/><path d="M230 104 h30 v-14 l-15 -12 l-15 12 z"/></g>
+            <g fill="#f4c46a"><rect x="148" y="90" width="14" height="13"/><rect x="238" y="90" width="14" height="13"/></g>
+            <!-- Fachwerk-Giebel Mitte -->
+            <path d="M160 128 L200 92 L240 128 Z" fill="#efe1c4"/>
+            <g stroke="#2f2a26" stroke-width="3" fill="none"><path d="M160 128 L200 92 L240 128 M200 92 V128 M180 110 L200 128 L220 110"/></g>
+            <rect x="196" y="58" width="10" height="20" fill="#8e3b2a"/>
+            <!-- Rauch -->
+            <path d="M201 56 q-8 -10 2 -18 q10 -8 2 -18" stroke="#efe2cc" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+            <!-- Fenster beleuchtet -->
+            <g fill="#f6c86d" stroke="#efe1c4" stroke-width="3">
+              <rect x="86" y="146" width="24" height="30"/><rect x="126" y="146" width="24" height="30"/><rect x="250" y="146" width="24" height="30"/><rect x="290" y="146" width="24" height="30"/>
+              <rect x="86" y="196" width="24" height="30"/><rect x="126" y="196" width="24" height="30"/><rect x="250" y="196" width="24" height="30"/><rect x="290" y="196" width="24" height="30"/>
+            </g>
+            <g stroke="#b06a3a" stroke-width="1.6"><path d="M98 146 V176 M86 161 H110 M138 146 V176 M126 161 H150 M262 146 V176 M250 161 H274 M302 146 V176 M290 161 H314"/></g>
+            <!-- Blumenkästen -->
+            <g fill="#4f6640"><rect x="84" y="226" width="28" height="6" rx="2"/><rect x="124" y="226" width="28" height="6" rx="2"/><rect x="248" y="226" width="28" height="6" rx="2"/><rect x="288" y="226" width="28" height="6" rx="2"/></g>
+            <g fill="#e66b5a"><circle cx="90" cy="224" r="3"/><circle cx="100" cy="223" r="3"/><circle cx="110" cy="224" r="3"/><circle cx="130" cy="224" r="3"/><circle cx="142" cy="223" r="3"/><circle cx="254" cy="224" r="3"/><circle cx="266" cy="223" r="3"/><circle cx="296" cy="224" r="3"/><circle cx="308" cy="223" r="3"/></g>
+            <!-- Tür + Vordach -->
+            <path d="M184 250 V200 Q200 184 216 200 V250 Z" fill="#5a3e2c"/>
+            <path d="M178 200 Q200 178 222 200" stroke="#efe1c4" stroke-width="4" fill="none"/>
+            <circle cx="210" cy="226" r="2.4" fill="#e0a948"/>
+            <!-- Laternen -->
+            <g><rect x="168" y="200" width="8" height="12" rx="2" fill="#f6c86d"/><rect x="224" y="200" width="8" height="12" rx="2" fill="#f6c86d"/></g>
+            <circle cx="172" cy="206" r="16" fill="#f6c86d" opacity=".22"/><circle cx="228" cy="206" r="16" fill="#f6c86d" opacity=".22"/>
+            <!-- Schild -->
+            <rect x="160" y="134" width="80" height="22" rx="3" fill="#2c3a2f"/>
+            <text x="200" y="150" text-anchor="middle" font-family="Fraunces" font-weight="700" font-size="14" letter-spacing="3" fill="#f3d79a">HOTEL</text>
+            <!-- Boden -->
+            <path d="M0 250 H400 V290 H0 Z" fill="#5f744a"/>
+            <path d="M160 290 L184 250 H216 L240 290 Z" fill="#d8c6a2"/>
+            <!-- Bank -->
+            <g fill="#7a5a3a"><rect x="300" y="256" width="44" height="5" rx="1"/><rect x="304" y="261" width="4" height="12"/><rect x="336" y="261" width="4" height="12"/><rect x="300" y="246" width="44" height="4" rx="1"/></g>
+            </g>
+          </svg>
+        </div>
+        <div class="caption">Euer Hotel</div>
+      </div>
+      <p><strong>Übernachtung mit Frühstück.</strong> Ein gemütliches Zimmer, ein reichhaltiges Frühstück am Morgen und ein schönes Abendessen – zum Ausruhen und Genießen.</p>
+    </article>
+  </div>
+
+  <div class="details">
+    <p class="greeting">Liebe Grüße und alles Gute zum 85.! Wir freuen uns darauf, diese Tage mit Dir zu verbringen.</p>
+    <div class="field"><div class="label">Für</div><span class="hand" data-field="fuer"></span></div>
+    <div class="field"><div class="label">Von</div><span class="hand" data-field="von"></span></div>
+    <div class="field"><div class="label">Wann</div><span class="hand" data-field="zeitraum"></span></div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var g = window.GUTSCHEIN;
+    document.querySelectorAll("[data-field]").forEach(function (el) {
+      el.textContent = g[el.dataset.field] || " ";
+    });
+    document.querySelectorAll("[data-foto]").forEach(function (box) {
+      var file = g.fotos[box.dataset.foto];
+      if (!file) return;
+      var img = new Image();
+      img.alt = box.dataset.foto;
+      img.src = "fotos/" + file;
+      img.onload = function () { box.innerHTML = ""; box.appendChild(img); };
+    });
+  })();
+</script>
+</body>
+</html>
