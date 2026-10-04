@@ -21,123 +21,108 @@
     --sage: #8a9a6b;
     --moss: #4f6640;
     --honey: #e0a948;
-    --sky: #bcd3d8;
     --rose: #e6b9a6;
+    --line: rgba(44, 58, 47, .35);
   }
 
   @page { size: A4 landscape; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { background: #d9d0c1; }
-  body {
-    font-family: "Figtree", system-ui, sans-serif;
-    color: var(--ink);
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-  }
+  body { font-family: "Figtree", system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   .page {
-    width: 297mm; height: 210mm;
-    margin: 10mm auto;
-    position: relative; overflow: hidden;
-    background: var(--paper);
+    width: 297mm; height: 210mm; margin: 10mm auto;
+    position: relative; overflow: hidden; background: var(--paper);
     box-shadow: 0 6px 30px rgba(60, 40, 20, .18);
-    page-break-after: always; break-after: page;
+    break-after: page;
   }
+  .page:last-child { break-after: auto; }
+  .page::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(papier.png); background-size: 30mm; z-index: 5; }
   @media print { html { background: none; } .page { margin: 0; box-shadow: none; } }
 
-  /* Papierstruktur */
-  .page::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(papier.png); background-size: 30mm; z-index: 5; }
+  .hand { font-family: "Caveat"; font-weight: 700; color: var(--brick-dark); }
+  .label { font-weight: 700; font-size: 8.5pt; letter-spacing: .25em; text-transform: uppercase; color: var(--brick); }
+  .blank { display: inline-block; min-width: 46mm; border-bottom: .35mm dashed var(--line); line-height: 1; }
+  .blank:empty::after { content: "\00a0"; }
+  .heart { color: var(--brick); }
+
+  /* Polaroid */
+  .photo { position: relative; background: #fffaf1; padding: 2.6mm 2.6mm 0; border-radius: 1mm; box-shadow: 0 1.2mm 3.5mm rgba(60, 40, 20, .18); }
+  .photo .img { overflow: hidden; border-radius: .6mm; }
+  .photo .img svg, .photo .img img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .photo .caption { font-family: "Caveat"; font-weight: 700; font-size: 16pt; text-align: center; padding: 1.2mm 0 1.8mm; }
+  .tape { position: absolute; top: -3.5mm; left: 50%; width: 22mm; height: 7mm; margin-left: -11mm; background: rgba(224, 169, 72, .55); transform: rotate(-4deg); z-index: 2; }
 
   /* ---------- Seite 1 ---------- */
   .cover { display: grid; grid-template-columns: 158mm 1fr; }
-  .cover-art { position: relative; padding: 14mm 0 14mm 14mm; }
-  .arch {
-    width: 100%; height: 100%;
-    border-radius: 72mm 72mm 6mm 6mm;
-    overflow: hidden; position: relative;
-    box-shadow: inset 0 0 0 1.4mm var(--paper), 0 0 0 .5mm var(--brick);
-  }
-  .arch img { object-position: 50% 50%; }
+  .cover-art { padding: 14mm 0 14mm 14mm; }
+  .arch { width: 100%; height: 100%; border-radius: 72mm 72mm 6mm 6mm; overflow: hidden; position: relative; box-shadow: inset 0 0 0 1.4mm var(--paper), 0 0 0 .5mm var(--brick); }
   .arch svg, .arch img { width: 100%; height: 100%; display: block; object-fit: cover; }
-
-  .cover-text {
-    padding: 20mm 16mm 16mm 14mm;
-    display: flex; flex-direction: column; position: relative;
-  }
-  .eyebrow {
-    font-family: "Figtree"; font-weight: 700; font-size: 10pt;
-    letter-spacing: .32em; text-transform: uppercase; color: var(--brick);
-  }
-  .big85 {
-    font-family: "Fraunces"; font-weight: 800;
-    font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
-    font-size: 150pt; line-height: .82; letter-spacing: -.04em;
-    color: var(--brick); margin-top: 6mm;
-  }
-  .big85 sup {
-    font-size: .26em; vertical-align: top; position: relative; top: .35em;
-    font-style: italic; font-weight: 500; letter-spacing: 0; margin-left: .05em; color: var(--brick-dark);
-  }
-  .cover-title {
-    font-family: "Fraunces"; font-weight: 500; font-style: italic;
-    font-variation-settings: "SOFT" 100, "opsz" 72;
-    font-size: 27pt; line-height: 1.08; margin-top: 7mm; color: var(--ink);
-  }
+  .arch::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(247, 184, 102, .16), rgba(247, 184, 102, 0) 45%, rgba(180, 81, 58, .22)); }
+  .cover-text { padding: 18mm 15mm 15mm 13mm; display: flex; flex-direction: column; position: relative; }
+  .eyebrow { font-weight: 700; font-size: 10pt; letter-spacing: .3em; text-transform: uppercase; color: var(--brick); }
+  .big85 { font-family: "Fraunces"; font-weight: 800; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; font-size: 150pt; line-height: .8; letter-spacing: -.04em; color: var(--brick); margin-top: 5mm; }
+  .cover-title { font-family: "Fraunces"; font-weight: 500; font-style: italic; font-variation-settings: "SOFT" 100, "opsz" 72; font-size: 25pt; line-height: 1.1; margin-top: 4mm; }
   .cover-title b { font-style: normal; font-weight: 700; color: var(--moss); }
-  .cover-sub { font-size: 11.5pt; line-height: 1.5; color: var(--ink-soft); margin-top: 5mm; max-width: 105mm; }
-
+  .cover-sub { font-size: 11.5pt; line-height: 1.5; color: var(--ink-soft); margin-top: 4mm; max-width: 108mm; }
+  .date-ribbon { align-self: flex-start; margin-top: 6mm; display: inline-flex; align-items: center; gap: 3mm; background: var(--brick); color: #fbefd9; padding: 2.4mm 6mm 2.4mm 4.5mm; border-radius: 0 2mm 2mm 0; position: relative; font-weight: 700; font-size: 12.5pt; letter-spacing: .04em; box-shadow: 0 .8mm 2mm rgba(142, 59, 42, .3); }
+  .date-ribbon::before { content: ""; position: absolute; left: -3.2mm; top: 0; bottom: 0; width: 3.2mm; background: var(--brick-dark); clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+  .date-ribbon svg { width: 5mm; height: 5mm; }
   .for-line { margin-top: auto; }
-  .for-line .label { font-family: "Figtree"; font-weight: 700; font-size: 9pt; letter-spacing: .25em; text-transform: uppercase; color: var(--ink-soft); }
-  .hand { font-family: "Caveat"; font-weight: 700; color: var(--brick-dark); }
-  .for-line .hand { font-size: 30pt; line-height: 1.1; display: block; min-height: 12mm; border-bottom: .35mm dashed rgba(44,58,47,.35); }
+  .for-line .blank { display: block; width: 100%; font-family: "Caveat"; font-weight: 700; font-size: 30pt; color: var(--brick-dark); min-height: 12mm; }
+  .stamp { position: absolute; right: 13mm; top: 13mm; width: 30mm; height: 30mm; transform: rotate(9deg); }
 
-  .cover-wish { font-size: 26pt; transform: rotate(-4deg); transform-origin: left; margin-top: 9mm; color: var(--moss); }
-  .stamp {
-    position: absolute; right: 13mm; top: 14mm; width: 30mm; height: 30mm;
-    transform: rotate(9deg);
+  /* ---------- Seite 2 · Brief ---------- */
+  .letter-page { display: grid; grid-template-columns: 1fr 100mm; gap: 12mm; padding: 14mm 16mm 14mm 18mm; }
+  .letter {
+    position: relative; background: #fffaf1; padding: 11mm 14mm 8mm 17mm;
+    box-shadow: 0 1.5mm 5mm rgba(60, 40, 20, .16); transform: rotate(-.8deg);
+    background-image: repeating-linear-gradient(180deg, transparent 0 9.35mm, rgba(126, 150, 160, .3) 9.35mm 9.6mm);
+    background-position: 0 9.7mm;
   }
+  .letter::before { content: ""; position: absolute; top: 0; bottom: 0; left: 10mm; width: .35mm; background: rgba(180, 81, 58, .35); }
+  .letter .tape { left: 18%; }
+  .letter p { font-family: "Caveat"; font-weight: 500; font-size: 20pt; line-height: 9.6mm; color: #2f3b48; }
+  .letter p + p { margin-top: 0; }
+  .letter .gap { margin-top: 9.6mm; }
+  .letter .ps { color: var(--moss); }
+  .letter .salut, .letter .sign { font-weight: 700; color: var(--brick-dark); }
+  .letter .blank { min-width: 52mm; font-weight: 700; color: var(--brick-dark); }
+  .letter .sign { margin-top: 0; }
+  .collage { position: relative; }
+  .collage .photo { position: absolute; width: 92mm; }
+  .collage .photo .img { height: 64mm; }
+  .collage .p1 { top: 4mm; right: 4mm; transform: rotate(3deg); }
+  .collage .p2 { top: 92mm; right: 10mm; transform: rotate(-3.5deg); }
+  .collage .p2 .tape { background: rgba(138, 154, 107, .55); transform: rotate(5deg); }
+  .collage .note { position: absolute; left: -16mm; top: 87mm; font-size: 19pt; transform: rotate(-8deg); color: var(--moss); z-index: 3; }
 
-  /* ---------- Seite 2 ---------- */
-  .inside { padding: 14mm 14mm 12mm; display: flex; flex-direction: column; }
-  .inside-head { display: flex; align-items: baseline; justify-content: space-between; }
-  .inside-head h2 {
-    font-family: "Fraunces"; font-weight: 700; font-variation-settings: "SOFT" 100, "opsz" 96;
-    font-size: 30pt; letter-spacing: -.01em;
-  }
-  .inside-head h2 em { font-weight: 400; color: var(--brick); }
-  .inside-head .hand { font-size: 22pt; transform: rotate(-3deg); }
-
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm; margin-top: 6mm; }
-  .card { position: relative; }
-  .photo {
-    background: #fffaf1; padding: 2.6mm 2.6mm 0; border-radius: 1mm;
-    box-shadow: 0 1.2mm 3mm rgba(60, 40, 20, .16);
-  }
-  .card:nth-child(1) .photo { transform: rotate(-1.6deg); }
-  .card:nth-child(2) .photo { transform: rotate(1deg) translateY(-1.5mm); }
-  .card:nth-child(3) .photo { transform: rotate(-.8deg); }
-  .photo .img { height: 74mm; overflow: hidden; border-radius: .6mm; }
-  .photo .img svg, .photo .img img { width: 100%; height: 100%; display: block; object-fit: cover; }
-  .photo .caption { font-family: "Caveat"; font-weight: 700; font-size: 17pt; text-align: center; padding: 1.4mm 0 2mm; color: var(--ink); }
-  .tape {
-    position: absolute; top: -3mm; left: 50%; width: 22mm; height: 7mm; margin-left: -11mm;
-    background: rgba(224, 169, 72, .55); transform: rotate(-4deg); z-index: 2;
-  }
-  .card:nth-child(2) .tape { background: rgba(138, 154, 107, .55); transform: rotate(5deg); top: -4.5mm; }
-  .card:nth-child(3) .tape { background: rgba(230, 185, 166, .7); transform: rotate(-2deg); }
-  .card p { font-size: 10.5pt; line-height: 1.45; color: var(--ink-soft); margin-top: 4.5mm; padding: 0 1mm; }
-  .card p strong { color: var(--ink); font-weight: 700; }
-
-  .details {
-    margin-top: auto; display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; gap: 7mm;
-    border-top: .4mm solid var(--brick); padding-top: 5mm;
-  }
-  .field .label { font-weight: 700; font-size: 8.5pt; letter-spacing: .22em; text-transform: uppercase; color: var(--brick); }
-  .field .hand { font-size: 21pt; line-height: 1.15; display: block; min-height: 9mm; border-bottom: .35mm dashed rgba(44,58,47,.35); }
-  .credits { position: absolute; left: 14mm; right: 14mm; bottom: 4mm; font-size: 6pt; color: rgba(44,58,47,.55); letter-spacing: .02em; }
-  .greeting {
-    font-family: "Fraunces"; font-style: italic; font-variation-settings: "SOFT" 100;
-    font-size: 11.5pt; line-height: 1.4; color: var(--ink);
-  }
+  /* ---------- Seite 3 · Reiseplan ---------- */
+  .plan { padding: 14mm 16mm 12mm; display: grid; grid-template-columns: 104mm 1fr; grid-template-rows: auto 1fr auto; column-gap: 13mm; }
+  .plan h2 { grid-column: 1 / -1; font-family: "Fraunces"; font-weight: 700; font-variation-settings: "SOFT" 100, "opsz" 96; font-size: 29pt; letter-spacing: -.01em; display: flex; align-items: baseline; justify-content: space-between; }
+  .plan h2 em { font-weight: 400; color: var(--brick); }
+  .plan h2 .hand { font-size: 21pt; font-weight: 700; transform: rotate(-3deg); }
+  .hotel-col { padding-top: 6mm; }
+  .hotel-col .photo { transform: rotate(-1.5deg); }
+  .hotel-col .photo .img { height: 90mm; }
+  .hotel-col .tape { background: rgba(230, 185, 166, .75); }
+  .hotel-col p { font-size: 10.5pt; line-height: 1.45; color: var(--ink-soft); margin-top: 5mm; }
+  .hotel-col p strong { color: var(--ink); }
+  .days { list-style: none; padding: 8mm 0 6mm; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+  .days::before { content: ""; position: absolute; left: 6.5mm; top: 16mm; bottom: 34mm; border-left: .5mm dashed var(--sage); }
+  .day { display: grid; grid-template-columns: 13mm 1fr; column-gap: 6mm; position: relative; }
+  .dot { width: 13mm; height: 13mm; border-radius: 50%; background: var(--paper); border: .5mm solid var(--brick); display: grid; place-items: center; z-index: 1; }
+  .dot svg { width: 6.4mm; height: 6.4mm; }
+  .day .when { font-weight: 700; font-size: 9pt; letter-spacing: .2em; text-transform: uppercase; color: var(--brick); padding-top: .6mm; }
+  .day h3 { font-family: "Fraunces"; font-weight: 600; font-variation-settings: "SOFT" 100; font-size: 19pt; line-height: 1.15; margin-top: .8mm; }
+  .day p { font-size: 11.5pt; line-height: 1.5; color: var(--ink-soft); margin-top: 1.4mm; max-width: 130mm; }
+  .included { grid-column: 1 / -1; display: flex; align-items: center; gap: 7mm; border-top: .4mm solid var(--brick); padding-top: 4.5mm; }
+  .included .label { flex: none; }
+  .included ul { list-style: none; display: flex; gap: 6mm; flex-wrap: wrap; }
+  .included li { font-size: 10.5pt; font-weight: 600; display: flex; align-items: center; gap: 1.8mm; }
+  .included li::before { content: ""; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--honey); }
+  .included .hand { margin-left: auto; font-size: 19pt; color: var(--moss); }
+  .credits { position: absolute; left: 16mm; right: 16mm; bottom: 4mm; font-size: 6pt; color: rgba(44, 58, 47, .55); }
 </style>
 </head>
 <body>
@@ -145,20 +130,18 @@
 <!--
   ===================== HIER ANPASSEN =====================
   Leer lassen ("") = gestrichelte Linie zum Ausfüllen mit Stift.
-  Eigene Fotos: Datei in den Ordner "fotos/" legen und den Dateinamen
-  eintragen (z. B. "schloss.jpg"). Leer = Illustration wird benutzt.
+  Fotos liegen im Ordner "fotos/". Fehlt eine Datei, wird die Illustration gezeigt.
 -->
 <script>
   window.GUTSCHEIN = {
-    fuer:       "",              // z. B. "Oma Hilde"
-    von:        "",              // z. B. "Julia & Tom"
-    zeitraum:   "",              // z. B. "Frühjahr 2027"
-    schloss:    "Schloss Nordkirchen",
+    anrede: "Liebe/r",  // z. B. "Liebe" oder "Lieber"
+    fuer:  "",        // Name des Geburtstagskinds, z. B. "Oma Hilde"
+    von:   "",        // Unterschrift, z. B. "Julia & Tom"
     fotos: {
       titel:        "titel-nordkirchen.jpg",
       muensterland: "muensterland-hofschild.jpg",
       schloss:      "schloss-nordkirchen.jpg",
-      hotel:        "hotel-steverburg.jpg"
+      hotel:        "hotel.jpg"   // eigenes Foto vom Hofhotel hier ablegen (wird nicht ins Git übernommen)
     }
   };
 </script>
@@ -196,7 +179,6 @@
 <section class="page cover">
   <div class="cover-art">
     <div class="arch" data-foto="titel">
-      <!-- Schloss Nordkirchen (Illustration) -->
       <svg viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration eines barocken Wasserschlosses">
         <g>
         <rect width="600" height="720" fill="url(#skyWarm)"/>
@@ -304,7 +286,6 @@
       </svg>
     </div>
   </div>
-
   <div class="cover-text">
     <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">
       <defs><path id="ring" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs>
@@ -315,34 +296,35 @@
       </text>
       <path d="M50 62 C36 52 38 40 46 40 C49 40 50 43 50 44 C50 43 51 40 54 40 C62 40 64 52 50 62 Z" fill="#f7efe1"/>
     </svg>
-
-    <div class="eyebrow">Gutschein</div>
+    <div class="eyebrow">Ein Gutschein von Herzen</div>
     <div class="big85">85</div>
-    <h1 class="cover-title">Ein Wochenende im <b>Münsterland</b> – mit Schloss, Hotel &amp; ganz viel Zeit</h1>
-    <p class="cover-sub">Zum 85. Geburtstag schenken wir Dir Tage voller Ruhe zwischen Wasserschlössern, weiten Feldern und gemütlichen Abenden.</p>
-
-    <p class="hand cover-wish">Von Herzen alles Gute!</p>
-
+    <h1 class="cover-title">Jahre voller Liebe, Geschichten &amp; Lachen – jetzt schenken wir <b>Dir</b> Zeit.</h1>
+    <p class="cover-sub">Ein Wochenende im Münsterland: mit Schloss Nordkirchen, dem Hofhotel Grothues-Potthoff – und mit uns an Deiner Seite.</p>
+    <div class="date-ribbon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      26.–28. März 2027
+    </div>
     <div class="for-line">
       <div class="label">Für</div>
-      <span class="hand" data-field="fuer"></span>
+      <span class="blank" data-field="fuer"></span>
     </div>
   </div>
 </section>
 
-<!-- =================== SEITE 2 · Innen =================== -->
-<section class="page inside">
-  <div class="inside-head">
-    <h2>Was Dich <em>erwartet</em></h2>
-    <span class="hand">… und wir freuen uns mit!</span>
+<!-- =================== SEITE 2 · Brief =================== -->
+<section class="page letter-page">
+  <div class="letter">
+    <div class="tape"></div>
+    <p class="salut"><span data-field="anrede"></span> <span class="blank" data-field="fuer"></span>,</p>
+    <p>85 Jahre – was für eine wunderbare Zahl! Hinter jedem einzelnen Jahr stecken so viele Geschichten, Umarmungen, die alles leichter gemacht haben, und ein Lachen, das wir überall wiedererkennen würden.</p>
+    <p class="gap">Du hast Dir immer Zeit für uns genommen. Jetzt möchten wir Dir Zeit schenken: drei Tage, an denen Du nichts planen, nichts organisieren und an nichts denken musst. Wir holen Dich ab, wir sind bei Dir – und wir genießen jede Minute mit Dir.</p>
+    <p class="sign">In Liebe, <span class="blank" data-field="von"></span> <span class="heart">♥</span></p>
+    <p class="ps gap">P.S.: Pack nur Deine Lieblingsjacke ein – um alles andere kümmern wir uns.</p>
   </div>
-
-  <div class="cards">
-    <!-- Münsterland -->
-    <article class="card">
+  <div class="collage">
+    <div class="photo p1">
       <div class="tape"></div>
-      <div class="photo">
-        <div class="img" data-foto="muensterland">
+      <div class="img" data-foto="muensterland">
           <svg viewBox="0 0 400 290" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration der Münsterländer Parklandschaft mit Windmühle und Hof">
             <g>
             <rect width="400" height="290" fill="url(#skyDay)"/>
@@ -391,17 +373,13 @@
             <g fill="#c85a3e"><circle cx="40" cy="276" r="4"/><circle cx="64" cy="268" r="3.5"/><circle cx="150" cy="280" r="4"/><circle cx="182" cy="270" r="3"/></g>
             </g>
           </svg>
-        </div>
-        <div class="caption">Das Münsterland</div>
       </div>
-      <p><strong>Weites Land, Pättkes &amp; Wallhecken.</strong> Gemütliche Spaziergänge oder eine Kutschfahrt durch die Parklandschaft – ganz im eigenen Tempo.</p>
-    </article>
-
-    <!-- Schloss -->
-    <article class="card">
+      <div class="caption">Das Münsterland</div>
+    </div>
+    <span class="hand note">Hier geht's hin!</span>
+    <div class="photo p2">
       <div class="tape"></div>
-      <div class="photo">
-        <div class="img" data-foto="schloss">
+      <div class="img" data-foto="schloss">
           <svg viewBox="40 170 520 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration des Wasserschlosses">
             <rect width="600" height="720" fill="url(#skyDay)"/>
             <g fill="#fff" opacity=".85"><ellipse cx="150" cy="215" rx="50" ry="11"/><ellipse cx="175" cy="206" rx="28" ry="11"/><ellipse cx="470" cy="230" rx="40" ry="9"/></g>
@@ -414,17 +392,20 @@
             </g>
             <path d="M0 550 Q300 530 600 550 V720 H0 Z" fill="#7d8f58"/>
           </svg>
-        </div>
-        <div class="caption" data-field="schloss"></div>
       </div>
-      <p><strong>Das „Westfälische Versailles“.</strong> Ein barockes Wasserschloss mit Gräften, Skulpturen und einem herrlichen Park – perfekt für einen Spaziergang und ein Stück Kuchen.</p>
-    </article>
+      <div class="caption">Schloss Nordkirchen</div>
+    </div>
+  </div>
+</section>
 
-    <!-- Hotel -->
-    <article class="card">
+<!-- =================== SEITE 3 · Reiseplan =================== -->
+<section class="page plan">
+  <h2><span>Unser <em>Wochenende</em></span><span class="hand">Du musst Dich um nichts kümmern!</span></h2>
+
+  <div class="hotel-col">
+    <div class="photo">
       <div class="tape"></div>
-      <div class="photo">
-        <div class="img" data-foto="hotel">
+      <div class="img" data-foto="hotel">
           <svg viewBox="0 0 400 290" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration eines gemütlichen Landhotels am Abend">
             <g>
             <rect width="400" height="290" fill="url(#skyDusk)"/>
@@ -461,8 +442,8 @@
             <g><rect x="168" y="200" width="8" height="12" rx="2" fill="#f6c86d"/><rect x="224" y="200" width="8" height="12" rx="2" fill="#f6c86d"/></g>
             <circle cx="172" cy="206" r="16" fill="#f6c86d" opacity=".22"/><circle cx="228" cy="206" r="16" fill="#f6c86d" opacity=".22"/>
             <!-- Schild -->
-            <rect x="160" y="134" width="80" height="22" rx="3" fill="#2c3a2f"/>
-            <text x="200" y="150" text-anchor="middle" font-family="Fraunces" font-weight="700" font-size="14" letter-spacing="3" fill="#f3d79a">HOTEL</text>
+            <rect x="138" y="134" width="124" height="22" rx="3" fill="#2c3a2f"/>
+            <text x="200" y="150" text-anchor="middle" font-family="Fraunces" font-weight="700" font-size="14" letter-spacing="2.5" fill="#f3d79a">HOFHOTEL</text>
             <!-- Boden -->
             <path d="M0 250 H400 V290 H0 Z" fill="#5f744a"/>
             <path d="M160 290 L184 250 H216 L240 290 Z" fill="#d8c6a2"/>
@@ -470,35 +451,64 @@
             <g fill="#7a5a3a"><rect x="300" y="256" width="44" height="5" rx="1"/><rect x="304" y="261" width="4" height="12"/><rect x="336" y="261" width="4" height="12"/><rect x="300" y="246" width="44" height="4" rx="1"/></g>
             </g>
           </svg>
-        </div>
-        <div class="caption">Euer Hotel</div>
       </div>
-      <p><strong>Übernachtung mit Frühstück.</strong> Ein gemütliches Zimmer, ein reichhaltiges Frühstück am Morgen und ein schönes Abendessen – zum Ausruhen und Genießen.</p>
-    </article>
+      <div class="caption">Hofhotel Grothues-Potthoff</div>
+    </div>
+    <p><strong>Zwei Nächte im Hofhotel in Senden.</strong> Ein Hof mitten im Münsterland, mit Kamin, Sauna und viel Ruhe – zum Ankommen, Durchatmen und Genießen.</p>
   </div>
 
-  <div class="details">
-    <p class="greeting">Liebe Grüße und alles Gute zum 85.! Wir freuen uns darauf, diese Tage mit Dir zu verbringen.</p>
-    <div class="field"><div class="label">Für</div><span class="hand" data-field="fuer"></span></div>
-    <div class="field"><div class="label">Von</div><span class="hand" data-field="von"></span></div>
-    <div class="field"><div class="label">Wann</div><span class="hand" data-field="zeitraum"></span></div>
+  <ol class="days">
+    <li class="day">
+      <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#b4513a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5Z"/><circle cx="8" cy="17.5" r="1.8"/><circle cx="16" cy="17.5" r="1.8"/><path d="M3 13h2M19 13h2"/></svg></span>
+      <div>
+        <div class="when">Freitag · 26. März 2027</div>
+        <h3>Abholung in Osnabrück</h3>
+        <p>Wir holen Dich in Osnabrück ab und fahren gemeinsam ins Münsterland. Einchecken, ankommen und ein gemütlicher erster Abend im Hofhotel.</p>
+      </div>
+    </li>
+    <li class="day">
+      <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#b4513a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l3-2 3 2v11M13 21v-8h6v8M8 5V3M16 13l0-4 3 2"/></svg></span>
+      <div>
+        <div class="when">Samstag · 27. März 2027</div>
+        <h3>Schloss Nordkirchen &amp; Münsterland</h3>
+        <p>Ein Spaziergang durch den Park des „Westfälischen Versailles“, Kaffee und Kuchen – und ganz viel Zeit füreinander.</p>
+      </div>
+    </li>
+    <li class="day">
+      <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#b4513a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span>
+      <div>
+        <div class="when">Sonntag · 28. März 2027</div>
+        <h3>Rückfahrt nach Osnabrück</h3>
+        <p>In Ruhe in den Tag starten, noch einmal durchatmen – und dann bringen wir Dich wieder sicher nach Hause.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="included">
+    <span class="label">Inklusive</span>
+    <ul>
+      <li>Transfer ab/bis Osnabrück</li>
+      <li>2 Übernachtungen im Hofhotel</li>
+      <li>Ausflug zum Schloss</li>
+    </ul>
+    <span class="hand">Wir freuen uns so auf Dich!</span>
   </div>
-  <p class="credits">Fotos: Dietmar Rabich, Wikimedia Commons, Lizenz CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0) · Titel &amp; Schloss: Schloss Nordkirchen · Münsterland: Hofzufahrt Mühlenweg, Dülmen · Hotel: Hotel Steverburg, Nottuln (Beispielbild)</p>
+  <p class="credits">Fotos Titelseite, Münsterland &amp; Schloss Nordkirchen: Dietmar Rabich, Wikimedia Commons, Lizenz CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0)</p>
 </section>
 
 <script>
   (function () {
     var g = window.GUTSCHEIN;
     document.querySelectorAll("[data-field]").forEach(function (el) {
-      el.textContent = g[el.dataset.field] || " ";
+      el.textContent = g[el.dataset.field] || "";
     });
     document.querySelectorAll("[data-foto]").forEach(function (box) {
       var file = g.fotos[box.dataset.foto];
       if (!file) return;
       var img = new Image();
       img.alt = box.dataset.foto;
-      img.src = "fotos/" + file;
       img.onload = function () { box.querySelector("svg").style.display = "none"; box.appendChild(img); };
+      img.src = "fotos/" + file;
     });
   })();
 </script>
